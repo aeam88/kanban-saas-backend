@@ -10,12 +10,22 @@ use App\Models\Project;
 
 class BoardController extends Controller
 {
+    /**
+     * List boards
+     *
+     * List the columns (boards) of a project, ordered by `position`.
+     */
     public function index(Project $project)
     {
         $this->authorize('view', $project);
         return response()->json($project->boards()->orderBy('position')->get());
     }
 
+    /**
+     * Create a board
+     *
+     * Create a column in a project. It is appended at the end of the board.
+     */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -34,6 +44,12 @@ class BoardController extends Controller
         return response()->json($board, 201);
     }
 
+    /**
+     * Reorder boards
+     *
+     * Persist the column order of a project. `ids` is the full list of board IDs
+     * in their new order; positions are recalculated as `(index + 1) * 1000`.
+     */
     public function reorder(Request $request)
     {
         $data = $request->validate([
@@ -52,6 +68,11 @@ class BoardController extends Controller
         return response()->json(['message' => 'Boards reordered']);
     }
 
+    /**
+     * Delete a board
+     *
+     * Permanently delete a column and the tasks it contains.
+     */
     public function destroy(Board $board)
     {
         $this->authorize('delete', $board);

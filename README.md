@@ -9,6 +9,8 @@ A professional, multi-tenant Kanban board API built with Laravel. This project p
 
 - **Check the Frontend of this project**: [I want to see it](https://github.com/aeam88/kanban-saas-frontend)
 
+- **📚 API Documentation**: [Interactive docs](https://kanban-saas-backend.onrender.com/docs/api) · [OpenAPI spec (JSON)](https://kanban-saas-backend.onrender.com/docs/api.json)
+
 
 ## 🚀 Key Features
 
@@ -83,6 +85,35 @@ The architecture follows a hierarchical structure to support SaaS multi-tenancy:
    ```bash
    composer run dev
    ```
+
+## 📚 API Documentation
+
+The **OpenAPI 3.1** specification is generated automatically from the codebase with
+[Scramble](https://scramble.dedoc.co/) (no manual spec file to maintain) and is served
+by the API itself:
+
+| Resource | URL |
+|----------|-----|
+| Interactive documentation (Stoplight Elements) | https://kanban-saas-backend.onrender.com/docs/api |
+| OpenAPI specification (JSON) | https://kanban-saas-backend.onrender.com/docs/api.json |
+
+Notes:
+
+- Both endpoints are public and always in sync with the latest deployed code.
+- The "Try it" requests default to the **Production** server; switch to **Local**
+  in the server selector when developing against `php artisan serve`.
+- Endpoints are documented via PHPDoc on the controller methods (`summary` +
+  `description`), request bodies and schemas are inferred from validation rules
+  and return types, and `auth:sanctum` routes automatically get `bearerAuth` security.
+
+### Regenerating / checking the docs
+
+```bash
+php artisan scramble:analyze   # report documentation issues
+php artisan scramble:cache     # warm the cached spec (run automatically on deploy)
+php artisan scramble:clear     # invalidate the cached spec
+php artisan scramble:export    # export the spec to api.json (git-ignored)
+```
 
 ## 📡 API Endpoints
 

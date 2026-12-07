@@ -16,6 +16,11 @@ class AuthController extends Controller
         $this->authService = $authService;
     }
 
+    /**
+     * Log in
+     *
+     * Authenticate a user with email and password and obtain a Sanctum access token.
+     */
     public function login(Request $request)
     {
         $credentials = $request->validate([
@@ -34,6 +39,11 @@ class AuthController extends Controller
         return response()->json($result);
     }
 
+    /**
+     * Register
+     *
+     * Create a new user account. Returns the user and a Sanctum access token.
+     */
     public function register(Request $request)
     {
         $data = $request->validate([
@@ -47,6 +57,11 @@ class AuthController extends Controller
         return response()->json($result, 201);
     }
 
+    /**
+     * Log out
+     *
+     * Revoke the access token used for the current request.
+     */
     public function logout(Request $request)
     {
         $this->authService->logout($request->user(), $request->ip());
@@ -54,6 +69,11 @@ class AuthController extends Controller
         return response()->json(['message' => 'Logged out']);
     }
 
+    /**
+     * Current user
+     *
+     * Get the profile of the currently authenticated user.
+     */
     public function me(Request $request)
     {
         return response()->json($request->user());

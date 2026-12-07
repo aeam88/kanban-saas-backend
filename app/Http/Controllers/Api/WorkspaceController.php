@@ -15,6 +15,12 @@ class WorkspaceController extends Controller
 {
     use AuthorizesRequests;
 
+    /**
+     * List workspaces
+     *
+     * List every workspace the authenticated user owns or is a member of.
+     * Each item includes `projects_count` and `members_count`.
+     */
     public function index(Request $request)
     {
         $userId = $request->user()->id;
@@ -29,6 +35,11 @@ class WorkspaceController extends Controller
         return response()->json($workspaces);
     }
 
+    /**
+     * Create a workspace
+     *
+     * Create a workspace owned by the authenticated user, who is attached as an `admin` member.
+     */
     public function store(Request $request)
     {
         $data = $request->validate([
@@ -46,6 +57,11 @@ class WorkspaceController extends Controller
         return response()->json($workspace, 201);
     }
 
+    /**
+     * Get a workspace
+     *
+     * Fetch a single workspace with its members (`users`) and `projects`.
+     */
     public function show(Workspace $workspace)
     {
         $this->authorize('view', $workspace);
@@ -56,6 +72,11 @@ class WorkspaceController extends Controller
         return response()->json($workspace);
     }
 
+    /**
+     * Invite a member
+     *
+     * Add an existing user to the workspace by email with the given role.
+     */
     public function invite(Request $request, Workspace $workspace)
     {
         $this->authorize('invite', $workspace);
@@ -76,6 +97,11 @@ class WorkspaceController extends Controller
         return response()->json(['message' => 'User invited successfully']);
     }
 
+    /**
+     * Update a workspace
+     *
+     * Update the name and/or description of a workspace. Requires the `update` ability.
+     */
     public function update(Request $request, Workspace $workspace)
     {
         $this->authorize('update', $workspace);
@@ -90,6 +116,11 @@ class WorkspaceController extends Controller
         return response()->json($workspace);
     }
 
+    /**
+     * Delete a workspace
+     *
+     * Permanently delete a workspace and its data. Requires the `delete` ability.
+     */
     public function destroy(Workspace $workspace)
     {
         $this->authorize('delete', $workspace);

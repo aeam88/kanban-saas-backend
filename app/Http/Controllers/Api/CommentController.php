@@ -10,6 +10,11 @@ use App\Models\Task;
 
 class CommentController extends Controller
 {
+    /**
+     * Add a comment
+     *
+     * Add a comment to a task. The comment is attributed to the authenticated user.
+     */
     public function store(Request $request, Task $task)
     {
         $this->authorize('view', $task);

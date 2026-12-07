@@ -26,3 +26,6 @@ Homestead.yaml
 Thumbs.db
 
 /postgres
+
+# OpenAPI export artifact (generated with `php artisan scramble:export`)
+/api.json

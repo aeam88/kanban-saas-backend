@@ -113,7 +113,8 @@ Details:
   1. `vendor/bin/pint --test` — code style,
   2. `php artisan test` — the full test suite,
   3. `php artisan scramble:analyze` — verifies the OpenAPI spec still generates
-     without issues.
+     without issues (it runs against a throwaway migrated SQLite database,
+     since Scramble's type inference queries the schema).
 
 ## 📚 API Documentation
 

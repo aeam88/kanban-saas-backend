@@ -50,4 +50,13 @@ jobs:
         run: php artisan test
 
       - name: Check OpenAPI documentation generation
-        run: php artisan scramble:analyze
+        # Scramble's type inference touches the database (schema lookups), so it
+        # runs against a throwaway migrated SQLite database instead of pgsql.
+        env:
+          DB_CONNECTION: sqlite
+          DB_DATABASE: ${{ runner.temp }}/scramble.sqlite
+          DB_URL: ''
+        run: |
+          touch "$DB_DATABASE"
+          php artisan migrate --force
+          php artisan scramble:analyze

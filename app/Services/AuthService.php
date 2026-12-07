@@ -9,10 +9,9 @@ use Illuminate\Support\Facades\Log;
 
 class AuthService
 {
-
     public function login(array $credentials, ?string $ip = null)
     {
-        if (!Auth::attempt($credentials)) {
+        if (! Auth::attempt($credentials)) {
             Log::channel('auth')->warning('Failed login attempt', [
                 'email' => $credentials['email'],
                 'ip' => $ip,

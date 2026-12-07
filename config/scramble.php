@@ -1,5 +1,8 @@
 <?php
 
+use Dedoc\Scramble\OpenApiVersion;
+use Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy;
+
 return [
     /*
      * Which routes to document. String or array form; use Scramble::routes() for custom selection.
@@ -42,7 +45,7 @@ return [
     /*
      * OpenAPI version of the resulting document.
      */
-    'openapi_version' => \Dedoc\Scramble\OpenApiVersion::V3_1,
+    'openapi_version' => OpenApiVersion::V3_1,
 
     'info' => [
         /*
@@ -53,7 +56,7 @@ return [
         /*
          * Description rendered on the home page of the API documentation (`/docs/api`).
          */
-        'description' => <<<MD
+        'description' => <<<'MD'
 Multi-tenant Kanban board API (Trello-Lite).
 
 **Authentication:** most endpoints require a Sanctum bearer token.
@@ -221,5 +224,5 @@ MD,
      * Documents `security: bearerAuth` on routes using `auth` / `auth:*` middleware
      * (Sanctum), and marks the rest as public.
      */
-    'security_strategy' => \Dedoc\Scramble\SecurityDocumentation\MiddlewareAuthSecurityStrategy::class,
+    'security_strategy' => MiddlewareAuthSecurityStrategy::class,
 ];

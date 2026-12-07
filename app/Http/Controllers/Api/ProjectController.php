@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\Project;
 use App\Models\Workspace;
+use Illuminate\Http\Request;
 
 class ProjectController extends Controller
 {
@@ -18,6 +17,7 @@ class ProjectController extends Controller
     public function index(Workspace $workspace)
     {
         $this->authorize('view', $workspace);
+
         return response()->json($workspace->projects);
     }
 
@@ -32,9 +32,9 @@ class ProjectController extends Controller
         $this->authorize('view', $project);
 
         $project->load(['workspace']);
-        
+
         $columns = $project->boards()
-            ->with(['tasks' => function($query) {
+            ->with(['tasks' => function ($query) {
                 $query->orderBy('position');
                 $query->with(['assignee']);
             }])
@@ -43,7 +43,7 @@ class ProjectController extends Controller
 
         return response()->json([
             'project' => $project,
-            'columns' => $columns
+            'columns' => $columns,
         ]);
     }
 
@@ -96,6 +96,7 @@ class ProjectController extends Controller
     {
         $this->authorize('delete', $project);
         $project->delete();
+
         return response()->json(['message' => 'Project deleted']);
     }
 }

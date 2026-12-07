@@ -4,7 +4,6 @@ namespace App\Policies;
 
 use App\Models\Project;
 use App\Models\User;
-use Illuminate\Auth\Access\Response;
 
 class ProjectPolicy
 {
@@ -15,7 +14,7 @@ class ProjectPolicy
 
     public function create(User $user): bool
     {
-        return true; 
+        return true;
     }
 
     public function update(User $user, Project $project): bool

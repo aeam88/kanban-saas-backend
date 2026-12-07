@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
 use App\Models\Board;
 use App\Models\Project;
+use Illuminate\Http\Request;
 
 class BoardController extends Controller
 {
@@ -18,6 +17,7 @@ class BoardController extends Controller
     public function index(Project $project)
     {
         $this->authorize('view', $project);
+
         return response()->json($project->boards()->orderBy('position')->get());
     }
 
@@ -76,7 +76,7 @@ class BoardController extends Controller
     public function destroy(Board $board)
     {
         $this->authorize('delete', $board);
-        
+
         $board->delete();
 
         return response()->json(['message' => 'Board deleted successfully']);

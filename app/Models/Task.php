@@ -2,21 +2,22 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Task extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'workspace_id',
-        'board_id', 
-        'title', 
-        'description', 
-        'position', 
-        'assigned_to', 
+        'board_id',
+        'title',
+        'description',
+        'position',
+        'assigned_to',
         'due_date',
-        'priority'
+        'priority',
     ];
 
     public function board()

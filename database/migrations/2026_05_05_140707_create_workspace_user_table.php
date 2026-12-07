@@ -24,9 +24,8 @@ return new class extends Migration
 
             $table->string('role')->default('member');
 
-
             $table->timestamps();
-        
+
             $table->unique(['workspace_id', 'user_id']);
         });
     }

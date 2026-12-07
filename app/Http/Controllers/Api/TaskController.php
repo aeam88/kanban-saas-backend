@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Events\TaskMoved;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
-
-use App\Models\Task;
 use App\Models\Board;
+use App\Models\Task;
+use Illuminate\Http\Request;
 
 class TaskController extends Controller
 {
@@ -18,6 +18,7 @@ class TaskController extends Controller
     public function index(Board $board)
     {
         $this->authorize('view', $board);
+
         return response()->json($board->tasks()->orderBy('position')->get());
     }
 
@@ -64,7 +65,7 @@ class TaskController extends Controller
             'description' => 'nullable|string',
             'assigned_to' => 'nullable|exists:users,id',
             'due_date' => 'nullable|date',
-            'priority' => 'nullable|string|in:low,medium,high', 
+            'priority' => 'nullable|string|in:low,medium,high',
             'status' => 'nullable|string',
         ]);
 
@@ -96,7 +97,7 @@ class TaskController extends Controller
             'position' => $data['position'],
         ]);
 
-        event(new \App\Events\TaskMoved($task->load('board.project')));
+        event(new TaskMoved($task->load('board.project')));
 
         return response()->json($task);
     }
@@ -110,6 +111,7 @@ class TaskController extends Controller
     {
         $this->authorize('delete', $task);
         $task->delete();
+
         return response()->json(['message' => 'Task deleted']);
     }
 }

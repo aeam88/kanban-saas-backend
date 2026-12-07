@@ -2,13 +2,12 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
+use App\Models\Board;
+use App\Models\Project;
+use App\Models\Task;
 use App\Models\User;
 use App\Models\Workspace;
-use App\Models\Project;
-use App\Models\Board;
-use App\Models\Task;
+use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DemoSeeder extends Seeder
@@ -31,7 +30,7 @@ class DemoSeeder extends Seeder
             ->create(['owner_id' => $admin->id])
             ->each(function ($workspace) use ($admin, $allUsers) {
                 $workspace->users()->attach($admin->id, ['role' => 'admin']);
-                
+
                 $randomUsers = $allUsers->random(rand(2, 4))->pluck('id');
                 foreach ($randomUsers as $userId) {
                     if ($userId !== $admin->id) {

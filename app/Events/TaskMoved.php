@@ -2,15 +2,12 @@
 
 namespace App\Events;
 
-use Illuminate\Broadcasting\Channel;
+use App\Models\Task;
 use Illuminate\Broadcasting\InteractsWithSockets;
-use Illuminate\Broadcasting\PresenceChannel;
 use Illuminate\Broadcasting\PrivateChannel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
 use Illuminate\Foundation\Events\Dispatchable;
 use Illuminate\Queue\SerializesModels;
-
-use App\Models\Task;
 
 class TaskMoved implements ShouldBroadcast
 {
@@ -26,7 +23,7 @@ class TaskMoved implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
-            new PrivateChannel('project.' . $this->task->board->project_id),
+            new PrivateChannel('project.'.$this->task->board->project_id),
         ];
     }
 }

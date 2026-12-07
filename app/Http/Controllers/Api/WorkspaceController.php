@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers\Api;
 
-
-
-
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
+use App\Models\User;
 use App\Models\Workspace;
-
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\Request;
 
 class WorkspaceController extends Controller
 {
@@ -24,9 +21,9 @@ class WorkspaceController extends Controller
     public function index(Request $request)
     {
         $userId = $request->user()->id;
-        
+
         $workspaces = Workspace::where('owner_id', $userId)
-            ->orWhereHas('users', function($query) use ($userId) {
+            ->orWhereHas('users', function ($query) use ($userId) {
                 $query->where('users.id', $userId);
             })
             ->withCount(['projects', 'users as members_count'])
@@ -65,10 +62,10 @@ class WorkspaceController extends Controller
     public function show(Workspace $workspace)
     {
         $this->authorize('view', $workspace);
-        
+
         $workspace->load(['users', 'projects']);
         $workspace->loadCount(['projects', 'users as members_count']);
-        
+
         return response()->json($workspace);
     }
 
@@ -86,7 +83,7 @@ class WorkspaceController extends Controller
             'role' => 'required|in:admin,member,viewer',
         ]);
 
-        $userToInvite = \App\Models\User::where('email', $data['email'])->first();
+        $userToInvite = User::where('email', $data['email'])->first();
 
         if ($workspace->users->contains($userToInvite)) {
             return response()->json(['message' => 'User already in workspace'], 422);
@@ -124,7 +121,7 @@ class WorkspaceController extends Controller
     public function destroy(Workspace $workspace)
     {
         $this->authorize('delete', $workspace);
-        
+
         $workspace->delete();
 
         return response()->json(['message' => 'Workspace deleted successfully']);

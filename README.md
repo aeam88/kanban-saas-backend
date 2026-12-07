@@ -4,6 +4,7 @@
 [![Sanctum](https://img.shields.io/badge/Sanctum-Auth-blue?style=flat-square)](https://laravel.com/docs/sanctum)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Managed-336791?style=flat-square&logo=postgresql)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker)](https://www.docker.com/)
+[![CI](https://github.com/aeam88/kanban-saas-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/aeam88/kanban-saas-backend/actions/workflows/ci.yml)
 
 A professional, multi-tenant Kanban board API built with Laravel. This project provides a robust foundation for building SaaS applications like Trello, featuring workspaces, projects, real-time task movement, and strict authorization policies.
 
@@ -85,6 +86,34 @@ The architecture follows a hierarchical structure to support SaaS multi-tenancy:
    ```bash
    composer run dev
    ```
+
+## 🧪 Testing & CI
+
+The API is covered by a PHPUnit feature-test suite that exercises every endpoint
+(authentication, workspaces, projects, boards, tasks, comments and the docs
+endpoints) together with its authorization policies.
+
+```bash
+php artisan test        # run the whole suite (63 tests)
+vendor/bin/pint         # auto-fix code style
+vendor/bin/pint --test  # check code style without changing files
+```
+
+Details:
+
+- **Database**: tests run against an in-memory SQLite database
+  (`phpunit.xml` sets `DB_CONNECTION=sqlite` + `:memory:`), so no PostgreSQL
+  server is needed locally or in CI. `RefreshDatabase` migrates a fresh schema
+  per test.
+- **Authentication**: requests use real Sanctum bearer tokens
+  (`$this->tokenFor($user)`), so the `auth:sanctum` middleware and the policies
+  are exercised exactly as in production.
+- **CI**: [GitHub Actions](.github/workflows/ci.yml) runs on every push to `main`
+  and on pull requests, performing three checks:
+  1. `vendor/bin/pint --test` — code style,
+  2. `php artisan test` — the full test suite,
+  3. `php artisan scramble:analyze` — verifies the OpenAPI spec still generates
+     without issues.
 
 ## 📚 API Documentation
 
@@ -183,6 +212,6 @@ https://github.com/user-attachments/assets/8620ef56-0216-4100-9eeb-e636e7e0a9be
 
 ## 📄 License
 
-Proprietary Software. All rights reserved. 
+Code available for review; all rights reserved.
 
-Unauthorized copying, modification, distribution, or use of this software via any medium is strictly prohibited.
+The source code is shared solely for evaluation and review purposes. Copying, modification, deployment or distribution without the author's explicit consent is not permitted.
